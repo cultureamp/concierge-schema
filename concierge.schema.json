@@ -125,11 +125,11 @@
       "additionalProperties": false
     },
     "mutationTesting": {
-      "description": "Configure the mutation-testing workflow. Phase 1 triages surviving mutants on recently changed lines; phase 2 rewrites weak or slow test files behind a no-lost-kills gate. Without workspaces, each adapter finds its own: TypeScript packages and stryker.config.mjs directories for stryker, go.mod directories for gremlins (when devbox.json lists go and gremlins), Gemfile directories with specs for rspec (when devbox.json lists ruby).",
+      "description": "Configure the mutation-testing workflow. Phase 1 triages surviving mutants on recently changed lines; phase 2 rewrites weak or slow test files behind a no-lost-kills gate. Without workspaces, each adapter finds its own: TypeScript packages and stryker.config.mjs directories for stryker, go.mod directories for gremlins (when devbox.json lists go), Gemfile directories with specs for rspec (when devbox.json lists ruby).",
       "type": "object",
       "properties": {
         "workspaces": {
-          "description": "Workspaces the mutation-testing workflow mutates. Default: what each adapter finds. `stryker`: each TypeScript package (package.json plus tsconfig.json or .ts sources) and each directory with a stryker.config.mjs. `gremlins`: each directory with a go.mod, when devbox.json lists go and gremlins. `rspec`: each directory with a Gemfile, specs under spec/, and a Gemfile.lock or gemspec, when devbox.json lists ruby. A directory several find goes to the first of stryker, gremlins, rspec.",
+          "description": "Workspaces the mutation-testing workflow mutates. Default: what each adapter finds. `stryker`: each TypeScript package (package.json plus tsconfig.json or .ts sources) and each directory with a stryker.config.mjs. `gremlins`: each directory with a go.mod, when devbox.json lists go. `rspec`: each directory with a Gemfile, specs under spec/, and a Gemfile.lock or gemspec, when devbox.json lists ruby. A directory several find goes to the first of stryker, gremlins, rspec.",
           "type": "array",
           "items": {
             "type": "object",
@@ -141,7 +141,7 @@
               "adapter": {
                 "type": "string",
                 "enum": ["stryker", "gremlins", "rspec"],
-                "description": "Mutation tool. `stryker`: StrykerJS for JS/TS (bun, vitest or jest is detected; no stryker.config.mjs needed). `gremlins`: Go; the repo's devbox.json must provide `go` and `gremlins`. `rspec`: Ruby, mutated by Mutineer (setup() installs it); devbox.json must provide `ruby` 3.4 or later."
+                "description": "Mutation tool. `stryker`: StrykerJS for JS/TS (bun, vitest or jest is detected; no stryker.config.mjs needed). `gremlins`: Go; the repo's devbox.json must provide `go` (gremlins comes with the runner image). `rspec`: Ruby, mutated by Mutineer (setup() installs it); devbox.json must provide `ruby` 3.4 or later."
               },
               "testCommand": {
                 "description": "Test command with a `{files}` placeholder for the test files. `stryker`: when the runner is not bun, vitest or jest; without junit output, the timing gate uses wall time only. `rspec`: replaces `bundle exec rspec {files}`, and must accept `--format json --out <file>` appended.",
