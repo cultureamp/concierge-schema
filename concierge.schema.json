@@ -106,6 +106,7 @@
                     "install-check",
                     "mutation-testing",
                     "patch-cves",
+                    "patch-single-cve",
                     "pr-review",
                     "renovate-rebase",
                     "repo-digest",
