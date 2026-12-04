@@ -183,7 +183,7 @@
       "type": "object",
       "properties": {
         "autoApprove": {
-          "description": "Opt in to Concierge auto-approve. When true and the repo has the review gate enabled, Concierge submits an APPROVE review on eligible human-authored PRs. A bot-authored PR always needs a human approval. false always turns it off. true is ignored when teams.json sets reviewGateAutoApprove: false.",
+          "description": "Concierge auto-approve is on by default. false opts this repo out: Concierge never submits an APPROVE review. true is ignored when teams.json sets reviewGateAutoApprove: false. A bot-authored PR always needs a human approval.",
           "type": "boolean"
         },
         "autoApproveRiskCeiling": {
