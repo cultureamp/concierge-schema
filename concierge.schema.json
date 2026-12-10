@@ -70,6 +70,85 @@
             }
           },
           "additionalProperties": false
+        },
+        "deadCode": {
+          "description": "Tuning for the arch-review dead-code checks (files no entry point reaches, and exports no import names). An invalid block logs a warning and the checks use the built-in rules only.",
+          "type": "object",
+          "properties": {
+            "entryPoints": {
+              "default": [],
+              "description": "Globs of files that run without an import, on top of the built-in rules: Lambda handlers, scripts, files a config names.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ignore": {
+              "default": [],
+              "description": "Globs of files the dead-code checks never report, such as generated code.",
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": ["entryPoints", "ignore"],
+          "additionalProperties": false
+        },
+        "boundaries": {
+          "description": "Layer boundaries for the arch review. Each import from a zone with a rule into a zone its rule does not allow is a finding. Without this block, a repo with `packwerk.yml` uses its packs. An invalid block turns the check off for the run and logs a warning.",
+          "type": "object",
+          "properties": {
+            "zones": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The zone name that rules refer to."
+                  },
+                  "paths": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Globs, such as `src/domain/**`. A file is in the first zone that matches it."
+                  }
+                },
+                "required": ["name", "paths"],
+                "additionalProperties": false
+              },
+              "description": "The zones, in order. A file in no zone takes part in no rule."
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "from": {
+                    "type": "string",
+                    "description": "The zone the rule applies to."
+                  },
+                  "allow": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "The other zones it may import. An import inside one zone is always allowed."
+                  }
+                },
+                "required": ["from", "allow"],
+                "additionalProperties": false
+              },
+              "description": "A zone with no rule may import any zone."
+            }
+          },
+          "required": ["zones", "rules"],
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
@@ -102,6 +181,8 @@
                     "backlog-triage",
                     "baseline-review",
                     "camp-digest",
+                    "dependency-index",
+                    "dependency-index-combine",
                     "dry-run",
                     "install-check",
                     "mutation-testing",
